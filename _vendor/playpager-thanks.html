@@ -1,0 +1,652 @@
+ 
+<!DOCTYPE html>
+<html lang="en-US">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Thanks for Playing</title>
+<!-- Google Scripts -->	
+        <!-- Google tag (gtag.js) -->	
+			<script async src="https://www.googletagmanager.com/gtag/js?id=G-8M6E4X0HFH"></script>
+			<script>
+				window.dataLayer = window.dataLayer || [];
+				function gtag(){dataLayer.push(arguments);}
+				gtag('js', new Date());
+
+				gtag('config', 'G-8M6E4X0HFH');
+			</script>
+
+		<!-- Google AdSense --> 
+
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7996554206380374" 
+            crossorigin="anonymous"></script>
+
+<!-- Html Meta -->	
+		<meta name="description" content="Thank you for playing on Playpager.com">
+		<meta name="author" content="John Pager">
+		<link rel="stylesheet" href="https://playpager.com/app-images/scripts/Page.css">
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+		<link rel="manifest" href="/site.webmanifest">
+	</head>
+	<body>
+
+<!-- Home --> 
+	<div id="PlaypagerHome" onclick="window.location.href='https://playpager.com';">
+		<picture>
+			<source srcset="https://playpager.com/app-images/common/playpager_home_L.avif" type="image/avif">
+			<source srcset="https://playpager.com/app-images/common/playpager_home_L.webp" type="image/webp">
+			<img id="PlaypagerHomeImg" src="https://playpager.com/app-images/common/playpager_home_L.png" alt="Playpager Home" title="Go to Homepage" loading="lazy" >
+		</picture>
+	</div>
+
+<!-- Menu -->
+		<div id="OpenMenu" onclick="ShowMenu()" title="Open menu">Menu</div>
+		<div id="Menu">
+			<div id="CloseMenu" onclick="HideMenu()">CLOSE MENU →</div><br>
+			  <picture>
+				  <source srcset="https://playpager.com/app-images/common/albert3.avif" type="image/avif">
+				  <source srcset="https://playpager.com/app-images/common/albert3.webp" type="image/webp">
+				  <img class="alberthead" src="https://playpager.com/app-images/common/albert3.jpg" alt="Albert" title="Albert" loading="lazy">
+			  </picture>
+			<div class="Menuitem" onclick="window.location.href='https://playpager.com/boardgames/';">Classic Board Games</div>
+			<div class="Menuitem" onclick="window.location.href='https://playpager.com/puzzle-games/';">Puzzle Games</div>
+			<div class="Menuitem" onclick="window.location.href='https://playpager.com/arcade-games/';">Arcade Games</div>
+			<div class="Menuitem" onclick="window.location.href='https://playpager.com/card-games/';">Cards & Casino</div>
+			<div class="Menuitem" onclick="window.location.href='https://playpager.com/solitaire/';">Solitaire Games</div>
+			<div class="Menuitem" onclick="window.location.href='https://playpager.com/quiz-trivia/';">Trivia Quizzes</div>
+			<div id="Site-language-selector" style="display:flex; flex-direction:row; justify-content: center; align-items: center;">
+			<p>Language: </p>
+				<select id="languageSelect" onchange="changeLanguage()">
+					<option value="http://playpager.com">English</option>
+					<option value="https://playpager.com/hola/">Español</option>
+					<option value="https://playpager.com/bonjour/">Français</option>
+					<option value="https://playpager.com/willkommen/">Deutsch</option>
+				</select>
+			</div>
+			<hr>
+			<div style="max-width: 285px; display: flex; justify-content:center; align-items:center;">
+				<picture>
+				  <source srcset="https://playpager.com/app-images/common/happyGamer.avif" type="image/avif">
+				  <source srcset="https://playpager.com/app-images/common/happyGamer.webp" type="image/webp">
+				  <img src="https://playpager.com/app-images/common/happyGamer.png" alt="FollowMe" title="FollowMe" width="25" height="25" loading="lazy">
+				</picture>
+				<p style="font-size: 14px; color: rgb(235, 235, 95);">Follow Me:</p>
+			</div>
+			<div style="max-width: 285px; display: flex; justify-content:space-around; align-items:center;">		
+				<div id="fbl" style="display:inline-block;cursor:pointer;"><img src="https://playpager.com/app-images/common/playpager-facebook.png" alt="Playpager on facebook" title="Playpager on facebook" width="30" height="30" style="margin:5px;" loading="lazy"></div>
+				<div id="inl" style="display:inline-block;cursor:pointer;"><img src="https://playpager.com/app-images/common/playpager-instagram.png" alt="Playpager on Instagram" title="Playpager on Instagram" width="30" height="30" style="margin:5px;" loading="lazy"></div>
+				<div id="twl" style="display:inline-block;cursor:pointer;"><img src="https://playpager.com/app-images/common/playpager-x.png" alt="Playpager on X (Twitter)" title="Playpager on X" width="30" height="30" style="margin:5px;" loading="lazy"></div>
+				<div id="ytl" style="display:inline-block;cursor:pointer;"><img src="https://playpager.com/app-images/common/playpager-youtube.png" alt="Playpager on YouTube" title="Playpager on YouTube" width="30" height="30" style="margin:5px;" loading="lazy"></div>
+				<div id="ttl" style="display:inline-block;cursor:pointer;"><img src="https://playpager.com/app-images/common/playpager-tiktok.png" alt="Playpager on TikTok" title="Playpager on TikTok" width="30" height="30" style="margin:5px;" loading="lazy"></div>
+			</div>
+
+			<script>
+				document.getElementById('fbl').onclick = function() {window.open("https://www.facebook.com/playpager","_blank");}
+				document.getElementById('inl').onclick = function() {window.open("https://www.instagram.com/playpager/","_blank");}
+				document.getElementById('twl').onclick = function() {window.open("https://x.com/Playpager","_blank");}
+				document.getElementById('ytl').onclick = function() {window.open("https://www.youtube.com/channel/UCgpY5NkehCS4e6Q8aq4fBrg?sub_confirmation=1","_blank");}
+				document.getElementById('ttl').onclick = function() {window.open("https://www.tiktok.com/@playpager","_blank");}
+
+				function changeLanguage() {
+					var select = document.getElementById("languageSelect");
+					var url = select.value;
+					if (url) {
+						window.location.href = url;
+					}
+				}
+			</script>
+		</div>
+		
+		<div id="GuideWindow">
+		
+
+			
+				<h1 style="margin-top:80px;">Thanks for playing!</h1>
+		
+				<h2>More free games for you:</h2>
+
+		
+			<div id="GameLinks" style="max-width: 750px; text-align:center;">
+			
+						<style>
+						.gameCat {display: flex; align-items: center; text-align: center; margin-top: 30px; color:#7aa15c; font-size: 15px;}
+						.gameCat::before, .gameCat::after {content: ''; flex: 1; border-bottom: 2px solid #7aa15c;}
+						.gameCat:not(:empty)::before {margin-right: .25em;}
+						.gameCat:not(:empty)::after {margin-left: .25em;}
+						.More {}
+						@media (max-width: 730px) {
+						.More {width: 150px; height: 150px; margin: 15px 5px 0px 5px;}
+						}
+						@media (max-width: 350px) {
+						.More {width: 140px; height: 140px; margin: 11px 3px 0px 3px;}
+						}
+						</style>
+
+						<div class="gameCat">Classic Boardgames</div>
+
+						<a href="https://playpager.com/ludo/"  title="Play Ludo Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/ludo/Ludo-300x300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/ludo/Ludo-300x300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/ludo/Ludo-300x300.jpg" alt="Ludo Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">LUDO ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/othello-reversi/"  title="Play Othello Reversi Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/1x1/Othello-Reversi-1x1-300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/1x1/Othello-Reversi-1x1-300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/1x1/Othello-Reversi-1x1-300.jpg" alt="Othello Reversi Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Othello Reversi ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/easy-chess/"  title="Play Chess Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/1x1/chess-1x1-300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/1x1/chess-1x1-300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/1x1/chess-1x1-300.jpg" alt="Chess Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Mini-Chess ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/checkers-online/"  title="Play Checkers Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/checkers/Checkers-1x1-300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/checkers/Checkers-1x1-300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/checkers/Checkers-1x1-300.jpg" alt="Checkers Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Checkers ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/backgammon-online/"  title="Play Backgammon Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/1x1/Backgammon-Online-300px-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/1x1/Backgammon-Online-300px-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/1x1/Backgammon-Online-300px-1x1.jpg" alt="Backgammon Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Backgammon ►</p>
+							</div>
+						</a>				
+						
+						<a href="https://playpager.com/mill-game/"  title="Play Nine Mens Morris Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/ninemenmorris/NineMenMorris-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/ninemenmorris/NineMenMorris-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/ninemenmorris/NineMenMorris-300-1x1.jpg" alt="Nine Mens Morris Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Nine Men's Morris ►</p>
+							</div>
+						</a>				
+						
+						<a href="https://playpager.com/domino-game/"  title="Play Dominoes Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/dominoes/dominoes-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/dominoes/dominoes-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/dominoes/dominoes-300-1x1.jpg" alt="Dominoes Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Dominoes ►</p>
+							</div>
+						</a>				
+
+
+						<a href="https://playpager.com/battleship/"  title="Play Battleship Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/battleship/battleship-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/battleship/battleship-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/battleship/battleship-300-1x1.jpg" alt="Battleship Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Battleship ►</p>
+							</div>
+						</a>
+
+						<a href="https://playpager.com/snakes-ladders/"  title="Play Snakes and Ladders Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/ladders/snakes-and-ladders-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/ladders/snakes-and-ladders-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/ladders/snakes-and-ladders-300-1x1.jpg" alt="Snakes and Ladders Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Snakes & Ladders ►</p>
+							</div>
+						</a>
+
+						<div class="gameCat">Puzzle & Arcade Games</div>
+
+						<a href="https://playpager.com/find-word-puzzle/"  title="Find The Word puzzle">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/word-puzzle/find-the-word-300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/word-puzzle/find-the-word-300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/word-puzzle/find-the-word-300.jpg" alt="Find The Word puzzle Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Find The Word ►</p>
+							</div>
+						</a>
+
+						<a href="https://playpager.com/mahjong/"  title="Play Mahjong Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/mahjong/mahjong-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/mahjong/mahjong-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/mahjong/mahjong-300-1x1.jpg" alt="Mahjong Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Mahjong Solitaire ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/sudoku-online/"  title="Play Sudoku Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/sudoku/sudoku-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/sudoku/sudoku-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/sudoku/sudoku-300-1x1.jpg" alt="Sudoku Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Online Sudoku ►</p>
+							</div>
+						</a>
+
+						<a href="https://playpager.com/baseball-titan/"  title="Baseball Titan Game">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/baseball/baseball-titan-300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/baseball/baseball-titan-300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/baseball/baseball-titan-300.jpg" alt="Baseball Titan" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Baseball Titan ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/falling-cubes/"  title="Play the Falling Blocks Game">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/cubes/Cubes-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/cubes/Cubes-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/cubes/Cubes-300-1x1.jpg" alt="Cubes Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Falling Blocks ►</p>
+							</div>
+						</a>
+							
+				
+						<a href="https://playpager.com/pinball-online/"  title="Play Pinball Machine Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/pinball/pinball-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/pinball/pinball-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/pinball/pinball-300-1x1.jpg" alt="Pinball Machine Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Pinball ►</p>
+							</div>
+						</a>
+
+						<a href="https://playpager.com/pool-billiards/"  title="8 Ball Pool Billiards Game">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/8ball/8-ball-pool-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/8ball/8-ball-pool-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/8ball/8-ball-pool-300-1x1.jpg" alt="8 Ball Pool Billiards Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">8 Ball Pool ►</p>
+							</div>
+						</a>
+
+						<a href="https://playpager.com/snake/"  title="Play Snake Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/snake/snake-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/snake/snake-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/snake/snake-300-1x1.jpg" alt="Snake Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Snake Game ►</p>
+							</div>
+						</a>
+
+						<a href="https://playpager.com/the-sorcerer/"  title="Play Bubble Shooter">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/BubbleShooter/bubble-shooter-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/BubbleShooter/bubble-shooter-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/BubbleShooter/bubble-shooter-300-1x1.jpg" alt="Bubble Shooter Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Bubble Shooter ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/brick-breakout/"  title="Play Breakout Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/breakout/breakout-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/breakout/breakout-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/breakout/breakout-300-1x1.jpg" alt="Breakout Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Brick Breakout ►</p>
+							</div>
+						</a>
+						
+						<div class="gameCat">Cards & Casino</div>
+				
+				
+						<a href="https://playpager.com/rummy/"  title="Play Rummy Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/rummy/rummy-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/rummy/rummy-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/rummy/rummy-300-1x1.jpg" alt="RUMMY Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Rummy Online ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/blackjack-game/"  title="Play Blackjack Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/blackjack/blackjack-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/blackjack/blackjack-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/blackjack/blackjack-300-1x1.jpg" alt="Blackjack Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Blackjack ►</p>
+							</div>
+						</a>
+
+
+						
+						<a href="https://playpager.com/roulette/"  title="Play Roulette Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/roulette/roulette-300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/roulette/roulette-300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/roulette/roulette-300.jpg" alt="Roulette Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Roulette ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/baccarat/"  title="Play Baccarat Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/baccarat/baccarat-300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/baccarat/baccarat-300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/baccarat/baccarat-300.jpg" alt="Baccarat Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Baccarat ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/craps/"  title="Play Craps Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/craps/craps-300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/craps/craps-300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/craps/craps-300.jpg" alt="Craps Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Craps ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/free-slots-online/"  title="Play Slots Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/common/slots-300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/common/slots-300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/common/slots-300.jpg" alt="Slots Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Slots ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/red-dog/"  title="Play Red Dog Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/reddog/red-dog-300.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/reddog/red-dog-300.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/reddog/red-dog-300.jpg" alt="Red Dog Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Red Dog ►</p>
+							</div>
+						</a>
+
+
+				
+						<a href="https://playpager.com/poker/"  title="Play 3-card Poker Game Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/poker/3-card-poker-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/poker/3-card-poker-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/poker/3-card-poker-300-1x1.jpg" alt="3-Card Poker Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">3-Card Poker ►</p>
+							</div>
+						</a>
+
+						<div class="gameCat">Solitaire Games</div>
+
+						<a href="https://playpager.com/freecell-solitaire/"  title="Play Freecell Solitaire Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/freecell-solitaire/freecell-solitaire-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/freecell-solitaire/freecell-solitaire-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/freecell-solitaire/freecell-solitaire-300-1x1.jpg" alt="Freecell Solitaire Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Freecell Solitaire ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/klondike-solitaire/"  title="Play Klondike Solitaire Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/klondike-solitaire/klondike-solitaire-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/klondike-solitaire/klondike-solitaire-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/klondike-solitaire/klondike-solitaire-300-1x1.jpg" alt="Klondike Solitaire Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Klondike Solitaire ►</p>
+							</div>
+						</a>
+						
+						<a href="https://playpager.com/spider-solitaire/"  title="Play Spider Solitaire Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/spider/spider-solitaire-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/spider/spider-solitaire-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/spider/spider-solitaire-300-1x1.jpg" alt="Spider Solitaire Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Spider Solitaire ►</p>
+							</div>
+						</a>				
+				
+						<a href="https://playpager.com/pyramide/"  title="Play Pyramid Solitaire Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/pyramid/pyramid-solitaire-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/pyramid/pyramid-solitaire-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/pyramid/pyramid-solitaire-300-1x1.jpg" alt="Pyramid Solitaire Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Pyramid Solitaire ►</p>
+							</div>
+						</a>
+
+						<a href="https://playpager.com/scorpion/"  title="Play Scorpion Solitaire Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/scorpion/scorpion-solitaire-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/scorpion/scorpion-solitaire-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/scorpion/scorpion-solitaire-300-1x1.jpg" alt="Scorpion Solitaire Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Scorpion Solitaire ►</p>
+							</div>
+						</a>
+
+						<a href="https://playpager.com/tri-peaks/"  title="Play Tripeaks Solitaire Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/tripeaks/tripeaks-solitaire-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/tripeaks/tripeaks-solitaire-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/tripeaks/tripeaks-solitaire-300-1x1.jpg" alt="Tri Peaks Solitaire Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Tripeaks Solitaire ►</p>
+							</div>
+						</a>				
+
+						<a href="https://playpager.com/golf-solitaire/"  title="Play GOLF SOLITAIRE">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/app-images/golf/golf-solitaire-300-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/app-images/golf/golf-solitaire-300-1x1.webp" type="image/webp">
+									<img class="GameImage More" src="https://playpager.com/app-images/golf/golf-solitaire-300-1x1.jpg" alt="Play GOLF SOLITAIRE" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Golf Solitaire ►</p>
+							</div>
+						</a>
+
+				<div id="Trivia-Quizzes" style="width:100%; background-color: #071929; margin-top: 50px; padding: 8px 0 10px 0;"><h2 style="font-size: 36px;">Trivia Quizzes</h2></div>			
+				
+						<a href="https://playpager.com/quiz-trivia/"  title="Play Trivia Quizzes Online">
+							<div style="display: inline-block;">
+								<picture>
+									<source srcset="https://playpager.com/quiz-trivia/images/1x1/quiz-trivia-1x1.avif" type="image/avif">
+									<source srcset="https://playpager.com/quiz-trivia/images/1x1/quiz-trivia-1x1.webp" type="image/webp">
+									<img class="GameImage" src="https://playpager.com/quiz-trivia/images/1x1/quiz-trivia-1x1.jpg" alt="Trivia Quiz Online Game" loading="lazy" >
+								</picture>
+								<p style="font-size: 14px;">Trivia Quiz ►</p>
+							</div>
+						</a>				
+				
+				
+				
+				
+				
+				
+				
+				
+				<div id="FreeGameApp" style="width:100%; background-color: #071929; margin-top: 50px; padding: 8px 0 10px 0;"><h2 style="font-size: 36px;">Free Game App</h2></div>	
+					<picture>
+						<source srcset="https://playpager.com/app-images/common/icon-boardgames.avif" type="image/avif">
+						<source srcset="https://playpager.com/app-images/common/icon-boardgames.webp" type="image/webp">
+						<img id="app" src="https://playpager.com/app-images/common/icon-boardgames.png" style="width:200px; height:auto;" alt="Game App" title="The Playpager Game App" loading="lazy" >
+					</picture>				
+				<h2 style="margin-top: -10px;">Get the free game app for your smartphone or tablet</h2>
+				<p>You can play games offline when you don't have an internet connection by installing my boardgame app. The app contains 8 classic games: Chess, Backgammon, Othello, Dominoes, Checkers, Nine Men's Morris, and two classic arcade games. Download from your app store:</p>
+				<div id="appstores" style="text-align:center;">
+					<picture style="margin:4px;" onclick="window.open('https://play.google.com/store/apps/details?id=com.jwhenriksen.boardgames', '_blank');">
+						<source srcset="https://playpager.com/app-images/common/gpstore.avif" type="image/avif">
+						<source srcset="https://playpager.com/app-images/common/gpstore.webp" type="image/webp">
+						<img id="Android-app" src="https://playpager.com/app-images/common/gpstore.png" style="max-width:200px; height:auto; cursor: pointer;" alt="Google Play Store" title="Get it on Google Play Store" loading="lazy" >
+					</picture>
+					<picture style="margin:4px;" onclick="window.open('https://apps.apple.com/app/id1620763283', '_blank');">
+						<source srcset="https://playpager.com/app-images/common/apstore.avif" type="image/avif">
+						<source srcset="https://playpager.com/app-images/common/apstore.webp" type="image/webp">
+						<img id="ios-app" src="https://playpager.com/app-images/common/apstore.png" style="max-width:200px; height:auto; cursor: pointer;" alt="Apple App Store" title="Get it on Apple App Store" loading="lazy" >
+					</picture>
+				</div>				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+	
+				<div style="height: 130px;"></div>
+				<p style="color:#f2d37e;">PUZZLE (pŭz′əl):<br><i>'Something, such as a game, toy, or problem, that requires ingenuity and often persistence in solving.'</i></p>
+				<div style="height: 70px;"></div>
+				
+			</div> <!-- GameLinks end -->
+			
+		</div> <!-- GuideWindow end -->		
+
+		<div id="Site-info-footer" style="display: block; border-top: 3px solid grey; background-color: #000d14; text-align: center; padding: 50px 0px 50px 0px;">
+
+			<div style="display: inline-block; width: 300px; height: 320px; vertical-align: top;">
+				<div style="display: flex; width: 100%; height: 100%; flex; flex-direction: column; justify-content: center; align-items: center;">
+					<a href="https://playpager.com/" title="Playpager H5 Games" style="font-size: 18px; text-decoration: none;">Play the Best Free Online Games</a>
+					<picture onclick="window.location.href='https://playpager.com';">
+							<source srcset="https://playpager.com/app-images/common/250pxLogo.avif" type="image/avif">
+							<source srcset="https://playpager.com/app-images/common/250pxLogo.webp" type="image/webp">
+							<img id="Publisher-Image" style="width: 200px; height: 200px; cursor: pointer;" src="https://playpager.com/app-images/common/250pxLogo.png" alt="Playpager Logo" title="Playpager Home" loading="lazy" />
+					</picture>
+					<div style="width: 285px; display: flex; justify-content:space-around; align-items:center;">		
+						<div id="fb2" style="display:inline-block;cursor:pointer;"><img src="https://playpager.com/app-images/common/playpager-facebook.png" alt="Playpager on facebook" title="Playpager on facebook" width="30" height="30" style="margin:5px;" loading="lazy"></div>
+						<div id="in2" style="display:inline-block;cursor:pointer;"><img src="https://playpager.com/app-images/common/playpager-instagram.png" alt="Playpager on Instagram" title="Playpager on Instagram" width="30" height="30" style="margin:5px;" loading="lazy"></div>
+						<div id="tw2" style="display:inline-block;cursor:pointer;"><img src="https://playpager.com/app-images/common/playpager-x.png" alt="Playpager on X / Twitter" title="Playpager on X" width="30" height="30" style="margin:5px; border:1px solid grey; border-radius: 4px;" loading="lazy"></div>
+						<div id="yt2" style="display:inline-block;cursor:pointer;"><img src="https://playpager.com/app-images/common/playpager-youtube.png" alt="Playpager on YouTube" title="Playpager on YouTube" width="30" height="30" style="margin:5px;" loading="lazy"></div>
+						<div id="tt2" style="display:inline-block;cursor:pointer;"><img src="https://playpager.com/app-images/common/playpager-tiktok.png" alt="Playpager on TikTok" title="Playpager on TikTok" width="30" height="30" style="margin:5px;" loading="lazy"></div>
+					</div>
+				</div>
+			</div>
+			
+			<div style="display: inline-block; width: 300px; height: 320px; vertical-align: top;">
+				<div style="display: flex; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: center;">
+					<p style="font-size: 18px;">Get the Free App:</p>
+					<picture>
+						<source srcset="https://playpager.com/app-images/common/icon-boardgames.avif" type="image/avif">
+						<source srcset="https://playpager.com/app-images/common/icon-boardgames.webp" type="image/webp">
+						<img id="app" src="https://playpager.com/app-images/common/icon-boardgames.png" style="width:120px; height:auto;" alt="Game App" title="The Playpager Game App" loading="lazy" >
+					</picture>
+					<picture onclick="window.open('https://play.google.com/store/apps/details?id=com.jwhenriksen.boardgames', '_blank');">
+						<source srcset="https://playpager.com/app-images/common/gpstore.avif" type="image/avif">
+						<source srcset="https://playpager.com/app-images/common/gpstore.webp" type="image/webp">
+						<img id="Android-app" src="https://playpager.com/app-images/common/gpstore.png" style="width:180px; height:auto; cursor: pointer;" alt="Google Play Store" title="Get it on Google Play Store" loading="lazy" >
+					</picture>
+
+					<picture onclick="window.open('https://apps.apple.com/app/id1620763283', '_blank');">
+						<source srcset="https://playpager.com/app-images/common/apstore.avif" type="image/avif">
+						<source srcset="https://playpager.com/app-images/common/apstore.webp" type="image/webp">
+						<img id="ios-app" src="https://playpager.com/app-images/common/apstore.png" style="width:180px; height:auto; cursor: pointer;" alt="Apple App Store" title="Get it on Apple App Store" loading="lazy" >
+					</picture>
+				</div>
+			</div>
+			
+			<div style="display: inline-block; width: 300px; height: 320px; vertical-align: top;">
+				<div style="display: flex; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: center;">
+					<a href="https://playpager.com/boardgames/" title="Play Board Games Online" style="">Board Games</a>
+					<a href="https://playpager.com/puzzle-games/" title="Play Puzzle Games Online" style="">Puzzle Games</a>
+					<a href="https://playpager.com/arcade-games/" title="Play Arcade Games Online" style="">Arcade Games</a>
+					<a href="https://playpager.com/card-games/" title="Play Card Games Online" style="">Cards & Casino</a>
+					<a href="https://playpager.com/solitaire/" title="Play Solitaire Games Online" style="">Solitaire</a>
+					<a href="https://playpager.com/quiz-trivia/" title="Take a Trivia Quiz" style="">Trivia Quizzes</a>
+					<div style="display: flex; flex-direction: row; justify-content: center;">
+						<a style="color: #00ccff; margin: 10px 10px 0px 0px;" href="https://playpager.com" title="English">English</a>
+						<a style="color: #01fcff; margin: 10px 10px 0px 0px;" href="https://playpager.com/hola/" title="Español">Español</a>
+						<a style="color: #00ccff; margin: 10px 10px 0px 0px;" href="https://playpager.com/bonjour/" title="Français">Français</a>
+						<a style="color: #01fcff; margin: 10px 0px 0px 0px;" href="https://playpager.com/willkommen/" title="Deutsch">Deutsch</a>
+					</div>
+					<a href="https://playpager.com/terms/" title="Site information" style="font-size: 12px; margin-top: 25px; color: #ccc; text-decoration: none;">About • Cookies • Privacy • Terms • Contact</a>
+				</div>
+			</div>
+			
+			<p style="font-size: 14px; color:rgb(156, 240, 160);  text-align:center; margin-top:30px;">Playpager™ v.14.9.5<br>© 2009-2026 Playpager™</p>
+
+			<script>
+			document.getElementById('fb2').onclick = function() {window.open("https://www.facebook.com/playpager","_blank");}
+			document.getElementById('in2').onclick = function() {window.open("https://www.instagram.com/playpager/","_blank");}
+			document.getElementById('tw2').onclick = function() {window.open("https://x.com/Playpager","_blank");}
+			document.getElementById('yt2').onclick = function() {window.open("https://www.youtube.com/channel/UCgpY5NkehCS4e6Q8aq4fBrg?sub_confirmation=1","_blank");}
+			document.getElementById('tt2').onclick = function() {window.open("https://www.tiktok.com/@playpager","_blank");}
+			</script>
+
+		</div> <!-- Site-info-footer end -->
+
+		<script src="https://playpager.com/app-images/scripts/Page.js" defer></script>
+		
+	</body>
+</html>
+
+ 
+<!-- Cache served by breeze CACHE (Desktop) - Last modified: Thu, 19 Mar 2026 16:11:23 GMT -->

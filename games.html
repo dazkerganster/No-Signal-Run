@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Catalogo jugable de 200 juegos HTML5 dentro de No Signal Run con una seleccion curada que carga desde el propio sitio y mantiene una experiencia interna."
+    />
+    <meta name="theme-color" content="#1d1411" />
+    <meta name="robots" content="index,follow" />
+    <title>200 Juegos HTML5 Dentro del Sitio | No Signal Run</title>
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell page-shell-subpage">
+      <header class="site-header">
+        <a class="brand" href="./index.html" aria-label="Ir al inicio">
+          <span class="brand-mark brand-mark-logo">
+            <img src="./logo.svg" alt="Logo de No Signal Run" />
+          </span>
+          <span class="brand-copy">
+            <strong>No Signal Run</strong>
+            <small>Runner web inspirado en el icono offline</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Secciones">
+          <a href="./index.html">Inicio</a>
+          <a href="./index.html#juego">Juego principal</a>
+          <a href="./games.html">Catalogo</a>
+          <a href="./about.html">Sobre el sitio</a>
+        </nav>
+
+        <a class="header-cta" href="./index.html#mas-juegos">Volver a destacados</a>
+      </header>
+
+      <main class="subpage-main">
+        <section class="subpage-hero">
+          <p class="eyebrow">Catalogo completo</p>
+          <h1>Un catalogo de 200 juegos HTML5 que se juegan dentro de No Signal Run</h1>
+          <p class="subpage-intro">
+            Esta pagina reune una seleccion curada de juegos para navegador elegidos por su
+            variedad, calidad y capacidad de cargar dentro del propio sitio sin mandar al
+            usuario a otra pagina para empezar. La idea es que el catalogo se sienta como
+            una extension natural de No Signal Run y no como una lista de enlaces externos.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="./index.html#juego">Jugar No Signal Run</a>
+            <a class="button button-secondary" href="./index.html#mas-juegos">
+              Volver a destacados
+            </a>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="catalog-toolbar">
+            <label class="catalog-field">
+              <span>Buscar juego</span>
+              <input
+                id="gamesSearch"
+                class="catalog-input"
+                type="search"
+                placeholder="Ejemplo: ajedrez, pinball, puzzle..."
+              />
+            </label>
+
+            <label class="catalog-field">
+              <span>Fuente</span>
+              <select id="gamesProviderFilter" class="catalog-input">
+                <option value="all">Todos</option>
+              </select>
+            </label>
+
+            <label class="catalog-field">
+              <span>Categoria</span>
+              <select id="gamesCategoryFilter" class="catalog-input">
+                <option value="all">Todas</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="catalog-meta">
+            <p id="gamesCount">Cargando catalogo...</p>
+            <p>
+              Cada ficha abre una pagina de jugador dentro del sitio para que puedas lanzar
+              el juego con contexto, acceso directo y una navegacion clara de vuelta al
+              catalogo. La seleccion mezcla clasicos web, puzzles muy pulidos, sandboxes
+              creativos y experiencias modernas que mantienen una ruta de juego interna para
+              que puedas descubrir, abrir y jugar sin salir de No Signal Run.
+            </p>
+          </div>
+
+          <div id="gamesCatalogGrid" class="more-games-grid" aria-live="polite"></div>
+
+          <div class="catalog-actions">
+            <button id="gamesLoadMoreBtn" class="button button-secondary" type="button">
+              Cargar mas juegos
+            </button>
+            <p id="gamesEndState" class="catalog-end-state" hidden>Llegaste al final</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand brand-footer" href="./index.html" aria-label="Ir al inicio">
+              <span class="brand-mark brand-mark-logo">
+                <img src="./logo.svg" alt="Logo de No Signal Run" />
+              </span>
+              <span class="brand-copy">
+                <strong>No Signal Run</strong>
+                <small>Juego runner para navegador</small>
+              </span>
+            </a>
+          <p>
+            El catalogo complementa al runner principal con una biblioteca cada vez mas
+            fuerte de juegos HTML5 para quienes quieren quedarse mas tiempo dentro del
+            sitio.
+          </p>
+          </div>
+
+          <nav class="footer-links" aria-label="Explorar contenido">
+            <p class="footer-heading">Explorar</p>
+            <a href="./index.html">Inicio</a>
+            <a href="./index.html#juego">Jugar ahora</a>
+            <a href="./index.html#mas-juegos">Destacados</a>
+            <a href="./games.html">Catalogo completo</a>
+          </nav>
+
+          <nav class="footer-links" aria-label="Paginas informativas">
+            <p class="footer-heading">Informacion</p>
+            <a href="./about.html">Sobre nosotros</a>
+            <a href="./privacy.html">Politica de privacidad</a>
+            <a href="./terms.html">Terminos de uso</a>
+            <a href="./contact.html">Contacto</a>
+          </nav>
+        </div>
+
+        <div class="footer-meta">
+          <p>
+            El catalogo mezcla juegos web de codigo abierto, proyectos independientes y
+            sitios originales compatibles con navegador, siempre accesibles desde una
+            interfaz unificada.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./community-games-data.js"></script>
+    <script src="./games-catalog.js"></script>
+    <script src="./pwa.js"></script>
+    <script src="./translator.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "id": "./index.html",
+  "name": "No Signal Run",
+  "short_name": "No Signal Run",
+  "description": "Runner web inspirado en el dinosaurio offline con experiencia instalable como app.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#120c0a",
+  "theme_color": "#1d1411",
+  "icons": [
+    {
+      "src": "./logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jugar ahora",
+      "short_name": "Jugar",
+      "url": "./index.html#juego"
+    },
+    {
+      "name": "Catalogo completo",
+      "short_name": "Catalogo",
+      "url": "./games.html"
+    }
+  ]
+}

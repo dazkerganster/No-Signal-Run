@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Arcade extra de No Signal Run con juegos cortos y ligeros para navegador, compatibles con movil y escritorio."
+    />
+    <meta name="robots" content="index,follow" />
+    <title>Arcade extra | No Signal Run</title>
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell page-shell-subpage">
+      <header class="site-header">
+        <a class="brand" href="./index.html" aria-label="Ir al inicio">
+          <span class="brand-mark brand-mark-logo">
+            <img src="./logo.svg" alt="Logo de No Signal Run" />
+          </span>
+          <span class="brand-copy">
+            <strong>No Signal Run</strong>
+            <small>Runner web inspirado en el icono offline</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Secciones">
+          <a href="./index.html">Inicio</a>
+          <a href="./index.html#juego">Juego principal</a>
+          <a href="./index.html#mas-juegos">Ver mas juegos</a>
+          <a href="./about.html">Sobre el sitio</a>
+        </nav>
+
+        <a class="header-cta" href="./index.html#mas-juegos">Volver a la galeria</a>
+      </header>
+
+      <main class="subpage-main arcade-page">
+        <section class="subpage-hero">
+          <p class="eyebrow">Arcade extra</p>
+          <h1 id="arcadePageTitle">Cargando juego adicional...</h1>
+          <p id="arcadePageIntro" class="subpage-intro">
+            Esta pantalla carga una experiencia ligera independiente del runner principal
+            para que puedas seguir jugando sin alterar la pagina de inicio.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-secondary" href="./index.html#mas-juegos">
+              Volver a ver mas juegos
+            </a>
+            <a class="button button-secondary" href="./index.html#juego">
+              Regresar al runner principal
+            </a>
+          </div>
+        </section>
+
+        <section class="arcade-layout">
+          <div class="stage-card arcade-stage-card">
+            <div class="stage-top">
+              <span id="arcadeStateLabel" class="status-badge">Ready</span>
+
+              <div class="score-strip" aria-live="polite">
+                <article>
+                  <span>Score</span>
+                  <strong id="arcadeCurrentScore">0000</strong>
+                </article>
+                <article>
+                  <span>Best</span>
+                  <strong id="arcadeBestScore">0000</strong>
+                </article>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas
+                id="arcadeCanvas"
+                class="arcade-canvas"
+                width="960"
+                height="540"
+                aria-label="Juego adicional de No Signal Run"
+              ></canvas>
+
+              <div id="arcadeOverlay" class="stage-overlay arcade-overlay">
+                <p class="overlay-kicker">No Signal Run Arcade</p>
+                <h3 id="arcadeOverlayTitle">Pulsa iniciar para comenzar</h3>
+                <p id="arcadeOverlayText">
+                  Cada juego extra corre por separado para no tocar la partida principal.
+                </p>
+              </div>
+            </div>
+
+            <div class="stage-controls">
+              <button id="arcadeStartBtn" class="button button-primary" type="button">
+                Iniciar
+              </button>
+              <button id="arcadePauseBtn" class="button button-secondary" type="button">
+                Pausar
+              </button>
+              <button id="arcadeRestartBtn" class="button button-secondary" type="button">
+                Reiniciar
+              </button>
+            </div>
+          </div>
+
+          <aside class="arcade-side">
+            <article class="info-card">
+              <span class="card-tag">Vista previa</span>
+              <h3 id="arcadeInfoTitle">Preparando ficha del juego</h3>
+
+              <div class="arcade-preview">
+                <img
+                  id="arcadePreviewImage"
+                  src="./logo.svg"
+                  alt="Vista previa del juego adicional"
+                />
+              </div>
+            </article>
+
+            <article class="info-card">
+              <span class="card-tag">Detalles</span>
+              <h3>Que debes tener en cuenta</h3>
+
+              <div class="arcade-fact-list">
+                <div class="arcade-fact">
+                  <span>Objetivo</span>
+                  <p id="arcadeGoal">Cargando objetivo del modo.</p>
+                </div>
+
+                <div class="arcade-fact">
+                  <span>Controles</span>
+                  <p id="arcadeControls">Cargando controles.</p>
+                </div>
+
+                <div class="arcade-fact">
+                  <span>Estilo</span>
+                  <p id="arcadeTone">Cargando descripcion general.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="info-card">
+              <span class="card-tag">Siguiente paso</span>
+              <h3>Sigue explorando el catalogo</h3>
+              <p class="arcade-inline-note">
+                Puedes volver a la portada para probar el runner principal o abrir otro
+                arcade de la galeria sin perder el tono visual del sitio.
+              </p>
+
+              <div class="arcade-link-row">
+                <a class="button button-secondary" href="./index.html#mas-juegos">
+                  Ver mas juegos
+                </a>
+                <a class="button button-secondary" href="./index.html#juego">
+                  Runner principal
+                </a>
+              </div>
+            </article>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand brand-footer" href="./index.html" aria-label="Ir al inicio">
+              <span class="brand-mark brand-mark-logo">
+                <img src="./logo.svg" alt="Logo de No Signal Run" />
+              </span>
+              <span class="brand-copy">
+                <strong>No Signal Run</strong>
+                <small>Juego runner para navegador</small>
+              </span>
+            </a>
+            <p>
+              No Signal Run combina un runner central con un pequeno arcade complementario
+              para ofrecer mas variedad sin perder simplicidad.
+            </p>
+          </div>
+
+          <nav class="footer-links" aria-label="Explorar contenido">
+            <p class="footer-heading">Explorar</p>
+            <a href="./index.html">Inicio</a>
+            <a href="./index.html#juego">Jugar ahora</a>
+            <a href="./index.html#mas-juegos">Ver mas juegos</a>
+            <a href="./index.html#faq">Preguntas frecuentes</a>
+          </nav>
+
+          <nav class="footer-links" aria-label="Paginas informativas">
+            <p class="footer-heading">Informacion</p>
+            <a href="./about.html">Sobre nosotros</a>
+            <a href="./privacy.html">Politica de privacidad</a>
+            <a href="./terms.html">Terminos de uso</a>
+            <a href="./contact.html">Contacto</a>
+          </nav>
+        </div>
+
+        <div class="footer-meta">
+          <p>
+            Arcade complementario creado para ampliar la experiencia sin tocar el juego
+            principal.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./games-data.js"></script>
+    <script src="./arcade.js"></script>
+    <script src="./translator.js"></script>
+  </body>
+</html>

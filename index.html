@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="No Signal Run es un juego runner web inspirado en el dinosaurio offline, con jugabilidad en canvas, explicaciones claras, paginas legales y una presentacion preparada para un sitio serio y monetizable."
+    />
+    <meta name="theme-color" content="#1d1411" />
+    <meta name="robots" content="index,follow" />
+    <title>No Signal Run | Juego runner web inspirado en el dinosaurio offline</title>
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Ir al inicio">
+          <span class="brand-mark brand-mark-logo">
+            <img src="./logo.svg" alt="Logo de No Signal Run" />
+          </span>
+          <span class="brand-copy">
+            <strong>No Signal Run</strong>
+            <small>Runner web inspirado en el icono offline</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Secciones">
+          <a href="#juego">Jugar</a>
+          <a href="#sobre-juego">Sobre No Signal Run</a>
+          <a href="#como-jugar">Como jugar</a>
+          <a href="#faq">Preguntas frecuentes</a>
+        </nav>
+
+        <a class="header-cta" href="./about.html">Sobre el sitio</a>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Offline icon, rebuilt with intention</p>
+            <h1>El dinosaurio sin internet, rehecho como una experiencia web mas cuidada.</h1>
+            <p class="hero-text">
+              No Signal Run toma la idea del runner clasico y la presenta como un sitio
+              jugable, rapido y facil de entender, con contexto real para usuarios y
+              navegacion clara alrededor del juego.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#juego">Jugar ahora</a>
+              <a class="button button-secondary" href="./about.html">Conocer el proyecto</a>
+            </div>
+
+            <div class="hero-stats">
+              <article class="stat-card">
+                <strong>100%</strong>
+                <span>Canvas + JS nativo</span>
+              </article>
+              <article class="stat-card">
+                <strong>Responsive</strong>
+                <span>Desktop y touch controls</span>
+              </article>
+              <article class="stat-card">
+                <strong>Local first</strong>
+                <span>Sin frameworks ni dependencias</span>
+              </article>
+            </div>
+          </div>
+
+          <aside class="hero-visual" aria-label="Vista previa del diseno">
+            <div class="signal-card">
+              <div class="signal-card-top">
+                <span class="card-tag">Build Status</span>
+                <span class="card-pill">Offline Ready</span>
+              </div>
+
+              <div class="signal-scene">
+                <div class="scene-sun"></div>
+                <div class="scene-glow"></div>
+                <div class="scene-mesa scene-mesa-back"></div>
+                <div class="scene-mesa scene-mesa-front"></div>
+                <div class="scene-track"></div>
+                <div class="scene-cactus scene-cactus-left"></div>
+                <div class="scene-cactus scene-cactus-right"></div>
+                <div class="scene-dino"></div>
+              </div>
+
+              <div class="signal-grid">
+                <article>
+                  <span>Visual system</span>
+                  <strong>Desert noir</strong>
+                </article>
+                <article>
+                  <span>Interaction</span>
+                  <strong>Jump + duck</strong>
+                </article>
+                <article>
+                  <span>Game loop</span>
+                  <strong>Dynamic pace</strong>
+                </article>
+                <article>
+                  <span>Feel</span>
+                  <strong>Minimal but polished</strong>
+                </article>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="marquee" aria-label="Highlights de la pagina">
+          <div class="marquee-track">
+            <span>Offline Runner</span>
+            <span>Professional UI</span>
+            <span>Touch Friendly</span>
+            <span>Pure HTML CSS JS</span>
+            <span>Canvas Gameplay</span>
+            <span>Score Tracking</span>
+            <span>Informacion Clara</span>
+            <span>Responsive Layout</span>
+          </div>
+        </section>
+
+        <section id="juego" class="game-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Playable stage</p>
+              <h2>Corre, salta y aguanta la velocidad</h2>
+            </div>
+            <p>
+              La zona principal mantiene el juego intacto, con telemetria visible,
+              record persistente y controles claros para que la experiencia sea directa.
+            </p>
+          </div>
+
+          <div class="game-layout">
+            <div class="stage-card">
+              <div class="stage-top">
+                <span id="gameStateLabel" class="status-badge">Ready</span>
+
+                <div class="score-strip" aria-live="polite">
+                  <article>
+                    <span>Score</span>
+                    <strong id="currentScore">0000</strong>
+                  </article>
+                  <article>
+                    <span>Best</span>
+                    <strong id="bestScore">0000</strong>
+                  </article>
+                </div>
+              </div>
+
+              <div class="canvas-wrap">
+                <canvas
+                  id="gameCanvas"
+                  width="960"
+                  height="360"
+                  aria-label="Juego del dinosaurio sin internet"
+                ></canvas>
+
+                <div id="stageOverlay" class="stage-overlay">
+                  <p class="overlay-kicker">No Signal Run</p>
+                  <h3 id="overlayTitle">Presiona espacio para empezar</h3>
+                  <p id="overlayText">
+                    Salta los cactus, evita las aves y sigue corriendo mientras sube la
+                    velocidad.
+                  </p>
+                </div>
+              </div>
+
+              <div class="stage-controls">
+                <button id="startBtn" class="button button-primary" type="button">
+                  Iniciar
+                </button>
+                <button id="pauseBtn" class="button button-secondary" type="button">
+                  Pausar
+                </button>
+                <button id="restartBtn" class="button button-secondary" type="button">
+                  Reiniciar
+                </button>
+              </div>
+
+              <div class="touch-controls" aria-label="Controles tactiles">
+                <button class="touch-button" data-action="jump" type="button">Saltar</button>
+                <button class="touch-button" data-action="duck" type="button">Agacharse</button>
+                <button class="touch-button" data-action="sword" type="button">Espada</button>
+                <button class="touch-button" data-action="pause" type="button">Pausa</button>
+              </div>
+            </div>
+
+            <aside class="control-panel">
+              <article class="info-card">
+                <span class="card-tag">Controles</span>
+                <h3>Rapidos y familiares</h3>
+                <div class="key-grid">
+                  <div class="key-row">
+                    <span class="keycap">Space</span>
+                    <p>Saltar y empezar la partida.</p>
+                  </div>
+                  <div class="key-row">
+                    <span class="keycap">Down</span>
+                    <p>Agacharse cuando la pista se complica.</p>
+                  </div>
+                  <div class="key-row">
+                    <span class="keycap">P</span>
+                    <p>Pausar o continuar sin perder el ritmo.</p>
+                  </div>
+                  <div class="key-row">
+                    <span class="keycap">F</span>
+                    <p>Equipar o guardar la espada para partir cactus.</p>
+                  </div>
+                  <div class="key-row">
+                    <span class="keycap">R</span>
+                    <p>Reiniciar en cualquier momento.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="info-card">
+                <span class="card-tag">Telemetria</span>
+                <h3>Lectura clara de cada partida</h3>
+                <div class="telemetry-grid">
+                  <article>
+                    <span>Estado</span>
+                    <strong id="gameStatusDetail">Esperando salida</strong>
+                  </article>
+                  <article>
+                    <span>Ritmo</span>
+                    <strong id="paceValue">6.6x</strong>
+                  </article>
+                  <article>
+                    <span>Distancia</span>
+                    <strong id="distanceValue">0 m</strong>
+                  </article>
+                  <article>
+                    <span>Escudo</span>
+                    <strong id="powerValue">Inactivo</strong>
+                  </article>
+                  <article>
+                    <span>Proximo</span>
+                    <strong id="nextPowerValue">7500 pts</strong>
+                  </article>
+                  <article>
+                    <span>Espada</span>
+                    <strong id="weaponValue">Guardada</strong>
+                  </article>
+                </div>
+              </article>
+
+              <article class="info-card info-card-accent">
+                <span class="card-tag">Proyecto</span>
+                <h3>Un runner con contexto real</h3>
+                <p>
+                  El sitio combina juego, explicacion y paginas informativas para sentirse
+                  mas cercano a una web completa que a una demo aislada.
+                </p>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="sobre-juego" class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Sobre No Signal Run</p>
+              <h2>Un proyecto jugable inspirado en el dinosaurio offline</h2>
+            </div>
+            <p>
+              No Signal Run nace del recuerdo del dinosaurio offline del navegador, pero se
+              presenta como una experiencia web mas cuidada, con identidad propia y una
+              lectura mas clara para cualquier visitante.
+            </p>
+          </div>
+
+          <div class="story-grid">
+            <article class="story-card">
+              <h3>Que propone el sitio</h3>
+              <p>
+                El objetivo es ofrecer un runner ligero que pueda abrirse desde el navegador
+                sin descargas ni pasos intermedios. El usuario entra, entiende el contexto,
+                ve los controles y empieza a jugar de inmediato.
+              </p>
+              <p>
+                Eso convierte a la portada en algo mas util que una simple demo: hay juego,
+                pero tambien informacion, estructura y navegacion suficiente para dar
+                confianza a quien visita la pagina por primera vez.
+              </p>
+            </article>
+
+            <article class="story-card">
+              <h3>Que lo hace diferente</h3>
+              <p>
+                Aunque la inspiracion es clara, No Signal Run no intenta copiar el minijuego
+                original de forma exacta. Lo adapta con un tono visual propio, HUD visible,
+                mejor record guardado, espada para destruir cactus y un escudo temporal que
+                suma variedad a la partida.
+              </p>
+              <p>
+                Tambien se piensa como un proyecto que puede seguir creciendo con nuevos
+                ajustes, mas contenido y una presencia web mas completa, siempre manteniendo
+                la idea de juego rapido, accesible y facil de entender.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="como-jugar" class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Como jugar</p>
+              <h2>Objetivo, controles y mecanicas basicas</h2>
+            </div>
+            <p>
+              La meta principal es sobrevivir el mayor tiempo posible mientras el ritmo sube
+              y el escenario exige reaccion mas rapida.
+            </p>
+          </div>
+
+          <div class="guide-grid">
+            <article class="story-card">
+              <h3>Inicio y controles</h3>
+              <p>
+                Usa Space o flecha arriba para saltar, flecha abajo para agacharte, P para
+                pausar y R para reiniciar. La tecla F equipa la espada para cortar cactus
+                cuando el filo llega a su hitbox.
+              </p>
+            </article>
+
+            <article class="story-card">
+              <h3>Objetivo del juego</h3>
+              <p>
+                Cada intento busca mejorar el score, aumentar la distancia y superar el mejor
+                record guardado en el navegador. No hay niveles cerrados: la dificultad se
+                construye a partir del tiempo y la velocidad progresiva.
+              </p>
+            </article>
+
+            <article class="story-card">
+              <h3>Mecanicas importantes</h3>
+              <p>
+                El juego activa un escudo de inmortalidad cada 7500 puntos durante 30
+                segundos y se adapta a pantallas pequenas con botones tactiles. Eso permite
+                jugar tanto en movil como en escritorio sin cambiar la base del runner.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="caracteristicas" class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Caracteristicas del juego</p>
+              <h2>Funciones pensadas para una experiencia clara y confiable</h2>
+            </div>
+            <p>
+              El sitio sigue siendo liviano, pero suma varias capas utiles para que el
+              proyecto se vea mas completo y mantenido.
+            </p>
+          </div>
+
+          <article class="feature-detail-card">
+            <ul class="feature-list">
+              <li>
+                <strong>Velocidad progresiva:</strong> el reto crece de forma natural a
+                medida que avanzan score y distancia.
+              </li>
+              <li>
+                <strong>Record persistente:</strong> el mejor puntaje se guarda localmente
+                para que el progreso no se pierda al recargar.
+              </li>
+              <li>
+                <strong>Escudo temporal:</strong> cada 7500 puntos aparece una ventana de
+                inmortalidad con indicador visual claro.
+              </li>
+              <li>
+                <strong>Espada equipable:</strong> una capa extra de juego que permite
+                destruir cactus sin alterar el flujo principal.
+              </li>
+              <li>
+                <strong>Compatibilidad movil:</strong> la interfaz responde bien y ofrece
+                controles tactiles cuando no hay teclado.
+              </li>
+              <li>
+                <strong>Paginas informativas:</strong> privacidad, terminos, contacto y
+                sobre nosotros refuerzan la confianza del sitio.
+              </li>
+            </ul>
+
+            <p class="section-note">
+              En conjunto, estas caracteristicas hacen que No Signal Run funcione como un
+              proyecto web serio y no solo como una muestra visual del juego.
+            </p>
+          </article>
+        </section>
+
+        <section id="faq" class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Preguntas frecuentes</p>
+              <h2>Dudas comunes sobre el sitio y el juego</h2>
+            </div>
+            <p>
+              Estas respuestas resumen las preguntas mas habituales para nuevos visitantes.
+            </p>
+          </div>
+
+          <div class="story-grid">
+            <article class="story-card">
+              <h3>El juego es oficial de Google o Chrome?</h3>
+              <p>
+                No. El proyecto esta inspirado en el famoso dinosaurio offline, pero se
+                presenta como una reinterpretacion independiente hecha para navegador.
+              </p>
+            </article>
+
+            <article class="story-card">
+              <h3>Necesito instalar algo para jugar?</h3>
+              <p>
+                No. El juego funciona directamente en el navegador con archivos estaticos,
+                por lo que la entrada es rapida y sin registros.
+              </p>
+            </article>
+
+            <article class="story-card">
+              <h3>El sitio guarda informacion personal?</h3>
+              <p>
+                El proyecto no pide cuentas para jugar. Solo guarda el mejor record en el
+                navegador y explica su politica de privacidad en una pagina dedicada.
+              </p>
+            </article>
+
+            <article class="story-card">
+              <h3>No Signal Run seguira mejorando?</h3>
+              <p>
+                Si. La idea es seguir ajustando mecanicas, ampliar contenido y mantener el
+                sitio rapido, accesible y util para usuarios que buscan una experiencia corta
+                pero cuidada.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="mas-juegos" class="content-section more-games-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Ver mas juegos</p>
+              <h2>200 juegos HTML5 jugables dentro de No Signal Run</h2>
+            </div>
+            <p>
+              Esta vitrina destaca algunos de los juegos mas atractivos del catalogo
+              interno, priorizando propuestas que realmente cargan dentro del sitio,
+              manteniendo una experiencia mas limpia, coherente y divertida sin mandar al
+              usuario a paginas externas para empezar a jugar.
+            </p>
+          </div>
+
+          <div
+            id="moreGamesGrid"
+            class="more-games-grid"
+            aria-label="Catalogo de juegos adicionales"
+          ></div>
+
+          <p class="section-note more-games-note">
+            El catalogo visible ahora prioriza solo juegos que entran por el jugador interno
+            del sitio para que la experiencia se sienta mas propia.
+          </p>
+
+          <div class="hero-actions more-games-actions">
+            <a class="button button-primary" href="./games.html">Ver catalogo completo</a>
+            <a class="button button-secondary" href="./games.html">Explorar todos los juegos</a>
+          </div>
+
+          <noscript>
+            <p class="section-note more-games-note">
+              Activa JavaScript para cargar la galeria completa de juegos adicionales.
+            </p>
+          </noscript>
+        </section>
+
+        <section id="download-app" class="content-section app-download-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Descargar App</p>
+              <h2>Instala No Signal Run como app en tu PC desde el navegador</h2>
+            </div>
+            <p>
+              Esta version se instala como PWA y abre en su propia ventana, con acceso
+              rapido y experiencia de app ligera. No genera un `.exe` independiente todavia,
+              pero si deja el juego listo para usarse como aplicacion instalada.
+            </p>
+          </div>
+
+          <div class="app-download-grid">
+            <article class="feature-detail-card app-install-card">
+              <h3>Instalacion directa</h3>
+              <p>
+                Si estas en Chrome o Edge para PC, puedes instalar No Signal Run como app
+                desde esta misma pagina. El sistema suele crear un acceso rapido y abrir la
+                experiencia sin barra del navegador.
+              </p>
+
+              <div class="hero-actions app-install-actions">
+                <button id="installAppBtn" class="button button-primary" type="button">
+                  Instalar app
+                </button>
+                <a class="button button-secondary" href="#appInstallGuide">Ver guia</a>
+              </div>
+
+              <p id="appInstallStatus" class="app-install-status">
+                Esperando un navegador compatible para mostrar la instalacion.
+              </p>
+            </article>
+
+            <article id="appInstallGuide" class="story-card">
+              <h3>Que esperar en PC</h3>
+              <p>
+                La instalacion PWA crea una experiencia aparte del navegador tradicional,
+                con icono, ventana propia y acceso mas rapido. Es la forma correcta de
+                convertir este proyecto web en app sin tocar la jugabilidad ni rehacer el
+                juego.
+              </p>
+              <p>
+                Para que el navegador permita instalarla, conviene abrir el sitio desde
+                `localhost` o desde un dominio con `https`. Si abres `index.html` con doble
+                clic como archivo local, el modo app y el service worker no se activan como
+                deben.
+              </p>
+              <p>
+                Si mas adelante quieres una descarga `.exe` real para Windows, eso se puede
+                preparar como empaquetado nativo por separado. Por ahora, esta seccion
+                resuelve la version instalable y ligera desde navegador.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand brand-footer" href="#top" aria-label="Ir al inicio">
+              <span class="brand-mark brand-mark-logo">
+                <img src="./logo.svg" alt="Logo de No Signal Run" />
+              </span>
+              <span class="brand-copy">
+                <strong>No Signal Run</strong>
+                <small>Juego runner para navegador</small>
+              </span>
+            </a>
+            <p>
+              No Signal Run es un sitio independiente que combina juego en canvas,
+              explicaciones editoriales y paginas informativas para ofrecer una experiencia
+              mas completa.
+            </p>
+          </div>
+
+          <nav class="footer-links" aria-label="Explorar contenido">
+            <p class="footer-heading">Explorar</p>
+            <a href="#top">Inicio</a>
+            <a href="#juego">Jugar ahora</a>
+            <a href="#sobre-juego">Sobre No Signal Run</a>
+            <a href="#faq">Preguntas frecuentes</a>
+            <a href="#mas-juegos">Ver mas juegos</a>
+            <a href="#download-app">Descargar app</a>
+            <a href="./games.html">Catalogo completo</a>
+          </nav>
+
+          <nav class="footer-links" aria-label="Paginas informativas">
+            <p class="footer-heading">Informacion</p>
+            <a href="./about.html">Sobre nosotros</a>
+            <a href="./privacy.html">Politica de privacidad</a>
+            <a href="./terms.html">Terminos de uso</a>
+            <a href="./contact.html">Contacto</a>
+          </nav>
+        </div>
+
+        <div class="footer-meta">
+          <p>
+            Sitio independiente, sin afiliacion oficial con Google ni con Chrome.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+    <script src="./community-games-data.js"></script>
+    <script src="./games-data.js"></script>
+    <script src="./more-games.js"></script>
+    <script src="./pwa.js"></script>
+    <script src="./translator.js"></script>
+  </body>
+</html>

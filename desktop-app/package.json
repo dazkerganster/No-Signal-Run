@@ -1,0 +1,64 @@
+{
+  "name": "no-signal-run-desktop",
+  "version": "1.0.0",
+  "description": "Aplicacion de escritorio de No Signal Run para Windows",
+  "main": "main.js",
+  "private": true,
+  "author": "Dazker ganster",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "electron": "40.1.0",
+    "electron-builder": "26.3.3"
+  },
+  "build": {
+    "appId": "com.nosignalrun.desktop",
+    "productName": "No Signal Run",
+    "artifactName": "No-Signal-Run-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "../",
+        "to": "site",
+        "filter": [
+          "*.html",
+          "*.css",
+          "*.js",
+          "*.svg",
+          "*.webmanifest",
+          "assets/**/*",
+          "games-local/**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "win": {
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}

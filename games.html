@@ -13,6 +13,13 @@
     <link rel="icon" href="./logo.svg" type="image/svg+xml" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="stylesheet" href="./styles.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3FVM9P8TD9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+      gtag("config", "G-3FVM9P8TD9");
+    </script>
   </head>
   <body>
     <div class="page-shell page-shell-subpage">
@@ -85,6 +92,11 @@
 
           <div class="catalog-meta">
             <p id="gamesCount">Cargando catalogo...</p>
+            <p id="compatibilidad-webgl2">
+              El sitio comprobara en tiempo real si este navegador tiene soporte WebGL 2 y
+              te avisara aqui mismo para que sepas si los juegos 3D modernos podran abrirse
+              con normalidad en este equipo.
+            </p>
             <p>
               Cada ficha abre una pagina de jugador dentro del sitio para que puedas lanzar
               el juego con contexto, acceso directo y una navegacion clara de vuelta al
@@ -151,8 +163,10 @@
       </footer>
     </div>
 
+    <script src="./economy.js"></script>
     <script src="./community-games-data.js"></script>
     <script src="./games-catalog.js"></script>
+    <script src="./auth.js"></script>
     <script src="./pwa.js"></script>
     <script src="./translator.js"></script>
   </body>

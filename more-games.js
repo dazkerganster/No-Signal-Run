@@ -17,6 +17,15 @@
     var card = document.createElement("article");
     var isRealGame = Array.isArray(window.REAL_GAMES);
     var openDirect = isRealGame && game.launchMode === "external";
+    var locked =
+      isRealGame &&
+      window.NSREconomy &&
+      typeof window.NSREconomy.isGameUnlocked === "function" &&
+      !window.NSREconomy.isGameUnlocked(game.id);
+    var unlockPrice =
+      isRealGame && window.NSREconomy && typeof window.NSREconomy.getGameUnlockPrice === "function"
+        ? window.NSREconomy.getGameUnlockPrice(game)
+        : 0;
     var playUrl = isRealGame
       ? openDirect
         ? game.playUrl
@@ -26,6 +35,9 @@
     var gameNumber = index + 1 < 10 ? "0" + (index + 1) : String(index + 1);
 
     card.className = "more-game-card";
+    if (locked) {
+      card.className += " more-game-card-locked";
+    }
     card.innerHTML =
       '<a class="more-game-thumb-wrap" href="' +
       playUrl +
@@ -60,12 +72,15 @@
       (game.provider || "Arcade local") +
       "</span>" +
       "</div>" +
+      (locked
+        ? '<span class="more-game-price">' + unlockPrice + " monedas</span>"
+        : "") +
       '<a class="button button-primary more-game-button" href="' +
       playUrl +
       '"' +
       linkAttrs +
       ">" +
-      (openDirect ? "Abrir oficial" : "Jugar") +
+      (openDirect ? "Abrir oficial" : locked ? "Desbloquear" : "Jugar") +
       "</a>" +
       "</div>";
 

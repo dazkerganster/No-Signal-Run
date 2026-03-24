@@ -57,6 +57,7 @@ const keyMap = {
   pause: new Set(["p", "P"]),
   restart: new Set(["r", "R"]),
   sword: new Set(["f", "F"]),
+  immortal: new Set(["i", "I"]),
 };
 
 const state = {
@@ -139,6 +140,7 @@ function resetRound() {
   state.invincibilityTimer = 0;
   state.nextImmortalityScore = nextImmortalityTarget(0);
   state.dino = createDino();
+  syncSwordStateWithEconomy();
   state.obstacles = [];
   state.clouds = seedClouds();
   state.dust = [];
@@ -167,6 +169,25 @@ function ensureRunStart() {
 
 function isInvincible() {
   return state.invincibilityTimer > 0;
+}
+
+function getSwordRentalState() {
+  if (!window.NSREconomy || typeof window.NSREconomy.getSwordRentalState !== "function") {
+    return {
+      active: false,
+      remainingMs: 0,
+    };
+  }
+
+  return window.NSREconomy.getSwordRentalState();
+}
+
+function hasSwordAccess() {
+  return getSwordRentalState().active;
+}
+
+function syncSwordStateWithEconomy() {
+  state.dino.swordEquipped = hasSwordAccess();
 }
 
 function jump() {
@@ -212,8 +233,35 @@ function toggleSword() {
     return;
   }
 
-  state.dino.swordEquipped = !state.dino.swordEquipped;
+  if (!hasSwordAccess()) {
+    state.dino.swordEquipped = false;
+    updateHud();
+    return;
+  }
+
+  state.dino.swordEquipped = true;
   updateHud();
+}
+
+function toggleImmortalPassState() {
+  if (!window.NSREconomy || typeof window.NSREconomy.toggleImmortalPass !== "function") {
+    return;
+  }
+
+  const result = window.NSREconomy.toggleImmortalPass();
+
+  if (!result.ok && gameStatusDetailEl) {
+    gameStatusDetailEl.textContent = translateUiText("Pase inmortal no comprado");
+    return;
+  }
+
+  updateHud();
+  updateOverlay();
+  draw();
+}
+
+function isImmortalToggleKey(event) {
+  return keyMap.immortal.has(event.key) || event.code === "KeyI";
 }
 
 function activateInvincibility() {
@@ -287,6 +335,7 @@ function update(step) {
   updateDust(step);
   updateDino(step);
   updateObstacles(step);
+  syncSwordStateWithEconomy();
   resolveObstacleInteractions();
   updateHud();
 }
@@ -466,6 +515,7 @@ function updateHud() {
   const liveScore = Math.floor(state.score);
   const liveBest = Math.max(state.best, liveScore);
   const invincibleSeconds = (state.invincibilityTimer / 60).toFixed(1);
+  const swordState = getSwordRentalState();
   const badgeMap = {
     ready: "Ready",
     running: "Running",
@@ -482,26 +532,37 @@ function updateHud() {
   currentScoreEl.textContent = String(liveScore).padStart(4, "0");
   bestScoreEl.textContent = String(liveBest).padStart(4, "0");
   gameStateLabelEl.textContent =
-    state.status === "running" && isInvincible() ? "Escudo" : badgeMap[state.status];
+    state.status === "running" && isInvincible()
+      ? translateUiText("Escudo")
+      : translateUiText(badgeMap[state.status]);
   gameStatusDetailEl.textContent =
-    state.status === "running" && isInvincible() ? "Escudo inmortal activo" : detailMap[state.status];
+    state.status === "running" && isInvincible()
+      ? translateUiText("Escudo inmortal activo")
+      : translateUiText(detailMap[state.status]);
   paceValueEl.textContent = `${state.speed.toFixed(1)}x`;
   distanceValueEl.textContent = `${Math.floor(state.distance)} m`;
-  powerValueEl.textContent = isInvincible() ? `${invincibleSeconds}s activos` : "Inactivo";
+  powerValueEl.textContent = isInvincible()
+    ? translateUiText(`${invincibleSeconds}s activos`)
+    : translateUiText("Inactivo");
   nextPowerValueEl.textContent = `${state.nextImmortalityScore} pts`;
-  weaponValueEl.textContent = state.dino.swordEquipped ? "Equipada" : "Guardada";
+  weaponValueEl.textContent = swordState.active
+    ? translateUiText(
+        `Activa ${window.NSREconomy ? window.NSREconomy.formatTimeRemaining(swordState.remainingMs) : ""}`.trim()
+      )
+    : translateUiText("Bloqueada");
 
   if (state.status === "running") {
-    startBtn.textContent = "Saltar";
+    startBtn.textContent = translateUiText("Saltar");
   } else if (state.status === "paused") {
-    startBtn.textContent = "Continuar";
+    startBtn.textContent = translateUiText("Continuar");
   } else if (state.status === "over") {
-    startBtn.textContent = "Otra ronda";
+    startBtn.textContent = translateUiText("Otra ronda");
   } else {
-    startBtn.textContent = "Iniciar";
+    startBtn.textContent = translateUiText("Iniciar");
   }
 
-  pauseBtn.textContent = state.status === "paused" ? "Continuar" : "Pausar";
+  pauseBtn.textContent =
+    state.status === "paused" ? translateUiText("Continuar") : translateUiText("Pausar");
   pauseBtn.disabled = state.status === "ready" || state.status === "over";
 }
 
@@ -514,22 +575,30 @@ function updateOverlay() {
   stageOverlayEl.classList.remove("is-hidden");
 
   if (state.status === "ready") {
-    overlayTitleEl.textContent = "Presiona espacio para empezar";
+    overlayTitleEl.textContent = translateUiText("Presiona espacio para empezar");
     overlayTextEl.textContent =
-      "Pulsa F para equipar espada, rompe cactus al frente y genera un escudo de inmortalidad durante 30 segundos cada vez que alcances 7500 puntos.";
+      translateUiText(
+        "Mira un anuncio para activar la espada durante 30 minutos, rompe cactus al frente y genera un escudo de inmortalidad durante 30 segundos cada vez que alcances 7500 puntos."
+      );
     return;
   }
 
   if (state.status === "paused") {
-    overlayTitleEl.textContent = "Juego en pausa";
+    overlayTitleEl.textContent = translateUiText("Juego en pausa");
     overlayTextEl.textContent =
-      "Pulsa P o el boton continuar para volver a la pista. Si la espada ya estaba equipada, seguira lista al reanudar.";
+      translateUiText(
+        "Pulsa P o el boton continuar para volver a la pista. Si tu anuncio de espada sigue activo, el dino conservara la hoja hasta que se acaben los 30 minutos."
+      );
     return;
   }
 
-  overlayTitleEl.textContent = `Fin de ronda en ${Math.floor(state.score)} puntos`;
+  overlayTitleEl.textContent = translateUiText(
+    `Fin de ronda en ${Math.floor(state.score)} puntos`
+  );
   overlayTextEl.textContent =
-    "Reinicia para una nueva salida o pulsa espacio para empezar otra vez de inmediato. El siguiente escudo vuelve a caer cada 7500 puntos.";
+    translateUiText(
+      "Reinicia para una nueva salida o pulsa espacio para empezar otra vez de inmediato. El siguiente escudo vuelve a caer cada 7500 puntos."
+    );
 }
 
 function draw() {
@@ -854,7 +923,11 @@ function drawCanvasHud() {
 
   ctx.font = '12px "Trebuchet MS"';
   ctx.textAlign = "left";
-  ctx.fillText(`F = ${state.dino.swordEquipped ? "SWORD ON" : "SWORD OFF"}`, 24, 48);
+  ctx.fillText(
+    `F = ${translateUiText(state.dino.swordEquipped ? "SWORD ON" : "SWORD OFF")}`,
+    24,
+    48
+  );
 
   if (state.status === "paused") {
     ctx.fillStyle = "rgba(255, 214, 141, 0.3)";
@@ -889,7 +962,8 @@ function handleKeyDown(event) {
     keyMap.duck.has(event.key) ||
     keyMap.pause.has(event.key) ||
     keyMap.restart.has(event.key) ||
-    keyMap.sword.has(event.key)
+    keyMap.sword.has(event.key) ||
+    isImmortalToggleKey(event)
   ) {
     event.preventDefault();
   }
@@ -916,6 +990,11 @@ function handleKeyDown(event) {
 
   if (keyMap.sword.has(event.key) && !event.repeat) {
     toggleSword();
+    return;
+  }
+
+  if (isImmortalToggleKey(event) && !event.repeat) {
+    toggleImmortalPassState();
   }
 }
 
@@ -993,7 +1072,15 @@ window.addEventListener("blur", () => {
   setDuck(false);
 });
 
+window.addEventListener("nsr:economy-changed", () => {
+  syncSwordStateWithEconomy();
+  updateOverlay();
+  updateHud();
+  draw();
+});
+
 bindTouchControls();
+syncSwordStateWithEconomy();
 updateOverlay();
 updateHud();
 draw();

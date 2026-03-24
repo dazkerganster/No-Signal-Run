@@ -1,15 +1,25 @@
-var CACHE_NAME = "nsr-shell-v7";
+var CACHE_NAME = "nsr-shell-v33";
 var APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
+  "./economy.js",
+  "./admanager-config.js",
   "./app.js",
+  "./gameplus.js",
+  "./rewarded-ads.js",
+  "./progression.js",
   "./logo.svg",
+  "./coin-logo.svg",
   "./manifest.webmanifest",
   "./pwa.js",
   "./community-games-data.js",
   "./games-data.js",
   "./more-games.js",
+  "./coins.html",
+  "./coins.js",
+  "./account.html",
+  "./auth.js",
   "./games.html",
   "./games-catalog.js",
   "./play.html",
@@ -66,6 +76,11 @@ self.addEventListener("fetch", function (event) {
   var requestUrl = new URL(event.request.url);
 
   if (requestUrl.origin !== self.location.origin) {
+    return;
+  }
+
+  if (requestUrl.pathname.indexOf("/.netlify/functions/") === 0) {
+    event.respondWith(fetch(event.request, { cache: "no-store" }));
     return;
   }
 

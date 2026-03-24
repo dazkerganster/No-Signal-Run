@@ -159,6 +159,8 @@
       "Pausa": "Pause",
       "ESCUDO": "SHIELD",
       "PROX ESCUDO": "NEXT SHIELD",
+      "SWORD ON": "SWORD ON",
+      "SWORD OFF": "SWORD OFF",
       "Controles": "Controls",
       "Telemetria": "Telemetry",
       "Proyecto": "Project",
@@ -186,8 +188,14 @@
       "Jugador": "Player",
       "Cargando juego...": "Loading game...",
       "Abrir juego": "Open game",
+      "Abrir juego oficial": "Open official game",
       "Abrir oficial": "Open official site",
       "Abrir sitio oficial": "Open official site",
+      "Requiere WebGL 2": "Requires WebGL 2",
+      "Ver juegos compatibles": "See compatible games",
+      "Este titulo puede necesitar WebGL 2 en este navegador.": "This title may require WebGL 2 in this browser.",
+      "WebGL 2 esta disponible en este navegador. Los juegos 3D del catalogo pueden intentar abrirse con normalidad.": "WebGL 2 is available in this browser. The 3D games in the catalog can try to open normally.",
+      "Este navegador no reporta soporte WebGL 2. El catalogo sigue completo, pero algunos juegos 3D pueden no iniciar en este equipo.": "This browser does not report WebGL 2 support. The catalog stays complete, but some 3D games may not start on this device.",
       "Abrir en nueva pestana": "Open in a new tab",
       "Acciones": "Actions",
       "Detalles": "Details",
@@ -264,6 +272,8 @@
       "Pausa": "Pause",
       "ESCUDO": "BOUCLIER",
       "PROX ESCUDO": "PROCHAIN BOUCLIER",
+      "SWORD ON": "ÉPÉE ACTIVE",
+      "SWORD OFF": "ÉPÉE INACTIVE",
       "Controles": "Commandes",
       "Telemetria": "Télémétrie",
       "Proyecto": "Projet",
@@ -291,8 +301,14 @@
       "Jugador": "Joueur",
       "Cargando juego...": "Chargement du jeu...",
       "Abrir juego": "Ouvrir le jeu",
+      "Abrir juego oficial": "Ouvrir le jeu officiel",
       "Abrir oficial": "Ouvrir le site officiel",
       "Abrir sitio oficial": "Ouvrir le site officiel",
+      "Requiere WebGL 2": "WebGL 2 requis",
+      "Ver juegos compatibles": "Voir les jeux compatibles",
+      "Este titulo puede necesitar WebGL 2 en este navegador.": "Ce titre peut necessiter WebGL 2 dans ce navigateur.",
+      "WebGL 2 esta disponible en este navegador. Los juegos 3D del catalogo pueden intentar abrirse con normalidad.": "WebGL 2 est disponible dans ce navigateur. Les jeux 3D du catalogue peuvent essayer de s'ouvrir normalement.",
+      "Este navegador no reporta soporte WebGL 2. El catalogo sigue completo, pero algunos juegos 3D pueden no iniciar en este equipo.": "Ce navigateur ne signale pas de prise en charge WebGL 2. Le catalogue reste complet, mais certains jeux 3D peuvent ne pas demarrer sur cet appareil.",
       "Abrir en nueva pestana": "Ouvrir dans un nouvel onglet",
       "Acciones": "Actions",
       "Detalles": "Détails",
@@ -369,6 +385,8 @@
       "Pausa": "Pausa",
       "ESCUDO": "ESCUDO",
       "PROX ESCUDO": "PROX ESCUDO",
+      "SWORD ON": "ESPADA ATIVA",
+      "SWORD OFF": "ESPADA INATIVA",
       "Controles": "Controles",
       "Telemetria": "Telemetria",
       "Proyecto": "Projeto",
@@ -396,8 +414,14 @@
       "Jugador": "Jogador",
       "Cargando juego...": "Carregando jogo...",
       "Abrir juego": "Abrir jogo",
+      "Abrir juego oficial": "Abrir jogo oficial",
       "Abrir oficial": "Abrir site oficial",
       "Abrir sitio oficial": "Abrir site oficial",
+      "Requiere WebGL 2": "Requer WebGL 2",
+      "Ver juegos compatibles": "Ver jogos compativeis",
+      "Este titulo puede necesitar WebGL 2 en este navegador.": "Este titulo pode precisar de WebGL 2 neste navegador.",
+      "WebGL 2 esta disponible en este navegador. Los juegos 3D del catalogo pueden intentar abrirse con normalidad.": "WebGL 2 esta disponivel neste navegador. Os jogos 3D do catalogo podem tentar abrir normalmente.",
+      "Este navegador no reporta soporte WebGL 2. El catalogo sigue completo, pero algunos juegos 3D pueden no iniciar en este equipo.": "Este navegador nao informa suporte a WebGL 2. O catalogo continua completo, mas alguns jogos 3D podem nao iniciar neste dispositivo.",
       "Abrir en nueva pestana": "Abrir em nova aba",
       "Acciones": "Ações",
       "Detalles": "Detalhes",
@@ -438,6 +462,12 @@
           return shown + " games shown out of " + visible + " visible and " + total + " playable on site.";
         }
       },
+      {
+        regex: /^(\d+) juegos mostrados de (\d+) compatibles con tu navegador\. Algunos juegos 3D fueron ocultados porque tu equipo no soporta WebGL 2\.$/,
+        replace: function (m, shown, compatible) {
+          return shown + " games shown out of " + compatible + " compatible with your browser. Some 3D games were hidden because your device does not support WebGL 2.";
+        }
+      },
       { regex: /^(\d+(?:\.\d+)?)s activos$/, replace: function (m, seconds) { return seconds + "s active"; } }
     ],
     fr: [
@@ -454,6 +484,12 @@
           return shown + " jeux affichés sur " + visible + " visibles et " + total + " jouables dans le site.";
         }
       },
+      {
+        regex: /^(\d+) juegos mostrados de (\d+) compatibles con tu navegador\. Algunos juegos 3D fueron ocultados porque tu equipo no soporta WebGL 2\.$/,
+        replace: function (m, shown, compatible) {
+          return shown + " jeux affichés sur " + compatible + " compatibles avec votre navigateur. Certains jeux 3D ont été masqués car votre appareil ne prend pas en charge WebGL 2.";
+        }
+      },
       { regex: /^(\d+(?:\.\d+)?)s activos$/, replace: function (m, seconds) { return seconds + "s actifs"; } }
     ],
     pt: [
@@ -468,6 +504,12 @@
         regex: /^(\d+) juegos mostrados de (\d+) visibles y un total de (\d+) jugables dentro del sitio\.$/,
         replace: function (m, shown, visible, total) {
           return shown + " jogos mostrados de " + visible + " visíveis e um total de " + total + " jogáveis dentro do site.";
+        }
+      },
+      {
+        regex: /^(\d+) juegos mostrados de (\d+) compatibles con tu navegador\. Algunos juegos 3D fueron ocultados porque tu equipo no soporta WebGL 2\.$/,
+        replace: function (m, shown, compatible) {
+          return shown + " jogos mostrados de " + compatible + " compatíveis com seu navegador. Alguns jogos 3D foram ocultados porque seu dispositivo não suporta WebGL 2.";
         }
       },
       { regex: /^(\d+(?:\.\d+)?)s activos$/, replace: function (m, seconds) { return seconds + "s ativos"; } }
@@ -682,42 +724,6 @@
     }
   }
 
-  function handleMutations(mutations) {
-    if (isApplying || activeLanguage === defaultLanguage) {
-      return;
-    }
-
-    isApplying = true;
-    try {
-      mutations.forEach(function (mutation) {
-        if (mutation.type === "characterData") {
-          applyTextNode(mutation.target, true);
-          return;
-        }
-
-        if (mutation.type === "attributes" && mutation.attributeName === "placeholder") {
-          applyPlaceholder(mutation.target, true);
-          return;
-        }
-
-        if (mutation.type === "childList") {
-          Array.from(mutation.addedNodes).forEach(function (node) {
-            if (node.nodeType === Node.TEXT_NODE) {
-              applyTextNode(node, true);
-              return;
-            }
-
-            if (node.nodeType === Node.ELEMENT_NODE) {
-              translateRoot(node, true);
-            }
-          });
-        }
-      });
-    } finally {
-      isApplying = false;
-    }
-  }
-
   createTranslatorSection();
   updateSectionCopy(defaultLanguage, "statusDefault");
   ui.select.value = readStoredLanguage();
@@ -734,14 +740,6 @@
   ui.reset.addEventListener("click", function () {
     ui.select.value = defaultLanguage;
     setLanguage(defaultLanguage, "statusReset");
-  });
-
-  new MutationObserver(handleMutations).observe(document.body, {
-    subtree: true,
-    childList: true,
-    characterData: true,
-    attributes: true,
-    attributeFilter: ["placeholder"]
   });
 
   window.NSRTranslator = {

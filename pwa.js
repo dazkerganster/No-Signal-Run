@@ -3,16 +3,24 @@
   var statusLabel = document.getElementById("appInstallStatus");
   var deferredPrompt = null;
 
+  function tr(message) {
+    if (window.NSRTranslator && typeof window.NSRTranslator.translateText === "function") {
+      return window.NSRTranslator.translateText(message);
+    }
+
+    return message;
+  }
+
   function setStatus(message) {
     if (statusLabel) {
-      statusLabel.textContent = message;
+      statusLabel.textContent = tr(message);
     }
   }
 
   function setInstalledState() {
     if (installButton) {
       installButton.disabled = true;
-      installButton.textContent = "App instalada";
+      installButton.textContent = tr("App instalada");
     }
 
     setStatus("No Signal Run ya esta instalada o abierta como app.");
